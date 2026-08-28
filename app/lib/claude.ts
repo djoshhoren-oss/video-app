@@ -53,10 +53,15 @@ function buildPrompt(feature: string): string {
 
 Feature description from the user: "${feature}"
 
-Pick a talking animal to deliver the line. Write ONE spoken line describing the feature in a fun, light, funny way, WITHOUT inventing specific product facts (no fake stats, integrations, or claims). The line must be ${MAX_LINE_WORDS} words or fewer so it fits in 8 seconds of speech.
+Work through these steps in order:
+
+1. Restate the feature in plain language a 12-year-old would understand. No jargon, no acronyms, no clinical or technical terms. ("auto-generated SOAP notes from session audio" becomes "the notes a therapist writes after a session, written automatically.")
+2. Pick a talking animal whose nature ironically or aptly matches that plain-language version (a parrot for something that repeats what it hears, because parrots repeat what they hear). The connection between the animal and the feature IS the joke — make it land.
+3. Write ONE spoken line for that animal, built on the plain-language version from step 1, NOT the original jargon. One setup, one punchline. ${MAX_LINE_WORDS} words or fewer, sayable in 8 seconds. Do not invent specific product facts about JotPsych (no fake stats, integrations, or claims).
+4. Describe a concrete, visual scene for the video: a specific setting and a specific physical action the animal is doing. The video model can only film what you describe — give it something to point a camera at, not an abstract idea.
 
 Respond with ONLY this JSON and nothing else:
-{"animal": "<animal name>", "line": "<the spoken line>", "videoPrompt": "<one or two sentence description of the animal and setting>\\nSample Dialogue:\\n<Animal>: \\"<the line>\\""}`
+{"plainLanguage": "<step 1 restatement>", "animal": "<animal name>", "line": "<the spoken line from step 3>", "videoPrompt": "<step 4 scene description>\\nSample Dialogue:\\n<Animal>: \\"<the line>\\""}`
 }
 
 function extractJson(text: string): string {
