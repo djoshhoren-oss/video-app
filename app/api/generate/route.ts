@@ -30,6 +30,7 @@ export async function POST(request: NextRequest) {
     requestId: submission.request_id,
     statusUrl: submission.status_url,
     responseUrl: submission.response_url,
+    animal: script.animal,
     line: script.line,
   }
 

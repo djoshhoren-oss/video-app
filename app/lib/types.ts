@@ -8,6 +8,7 @@ export interface GenerateResponseBody {
   requestId: string
   statusUrl: string
   responseUrl: string
+  animal: string
   line: string
 }
 

@@ -8,9 +8,14 @@ const MAX_POLL_ATTEMPTS = 36
 
 type Phase = 'idle' | 'generating' | 'done' | 'error'
 
+function withIndefiniteArticle(noun: string) {
+  return /^[aeiou]/i.test(noun) ? `An ${noun}` : `A ${noun}`
+}
+
 export default function Home() {
   const [feature, setFeature] = useState('')
   const [phase, setPhase] = useState<Phase>('idle')
+  const [animal, setAnimal] = useState('')
   const [line, setLine] = useState('')
   const [videoUrl, setVideoUrl] = useState<string | null>(null)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
@@ -88,6 +93,7 @@ export default function Home() {
     setPhase('generating')
     setErrorMsg(null)
     setVideoUrl(null)
+    setAnimal('')
     setLine('')
     setCurrentTime(0)
     setDuration(0)
@@ -114,6 +120,7 @@ export default function Home() {
         return
       }
 
+      setAnimal(data.animal)
       setLine(data.line)
       pollStatus(data.statusUrl, data.responseUrl, 0)
     } catch {
@@ -149,7 +156,17 @@ export default function Home() {
         </form>
 
         {phase === 'generating' && (
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">Generating… {elapsed}s</p>
+          <div className="flex flex-col items-center gap-1 text-center">
+            {animal && (
+              <p className="text-sm font-semibold text-brand">
+                {withIndefiniteArticle(animal)} is recording your video…
+              </p>
+            )}
+            {line && (
+              <p className="text-sm text-zinc-500 dark:text-zinc-400">&ldquo;{line}&rdquo;</p>
+            )}
+            <p className="text-xs text-zinc-400 dark:text-zinc-500">{elapsed}s</p>
+          </div>
         )}
 
         {phase === 'error' && errorMsg && (
