@@ -57,7 +57,22 @@ Work through these steps in order:
 
 1. Restate the feature in plain language a 12-year-old would understand. No jargon, no acronyms, no clinical or technical terms. ("auto-generated SOAP notes from session audio" becomes "the notes a therapist writes after a session, written automatically.")
 2. Pick a talking animal whose nature ironically or aptly matches that plain-language version (a parrot for something that repeats what it hears, because parrots repeat what they hear). The connection between the animal and the feature IS the joke — make it land.
-3. Write ONE spoken line for that animal, built on the plain-language version from step 1, NOT the original jargon. One setup, one punchline. ${MAX_LINE_WORDS} words or fewer, sayable in 8 seconds. Do not invent specific product facts about JotPsych (no fake stats, integrations, or claims).
+3. Write ONE spoken line for that animal. The line MUST do BOTH of the following, or it fails:
+   - Say what the feature actually does, in plain terms a stranger with zero context could understand.
+   - Land the joke through the animal's nature.
+   The structure that works: the animal's trait is the setup, and the feature is the punchline — but the punchline has to actually state the feature, not just gesture at the animal's personality.
+
+   GOOD — funny AND informative:
+   Parrot, transcription: "I repeat what I hear. JotPsych writes down your whole session, automatically."
+   Elephant, session history: "I never forget. Now every past session is right there in your notes."
+
+   BAD — funny but says nothing about the feature:
+   "I take great notes. Mostly just 'who' though."
+   "I build treatment plans now."
+
+   Test before finalizing: if someone watched the video knowing nothing about the product, could they say what the feature does from the line alone? If not, rewrite it.
+
+   Built on the plain-language version from step 1, NOT the original jargon. ${MAX_LINE_WORDS} words or fewer, sayable in 8 seconds. Do not invent specific product facts about JotPsych (no fake stats, integrations, or claims).
 4. Describe a concrete, visual scene for the video: a specific setting and a specific physical action the animal is doing. The video model can only film what you describe — give it something to point a camera at, not an abstract idea.
 
 Respond with ONLY this JSON and nothing else:
